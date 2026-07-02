@@ -1,0 +1,45 @@
+MIT License
+
+Copyright (c) 2026 Trading Chart Strategy Analyzer Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+ATTRIBUTION NOTICE:
+
+This software incorporates and applies concepts from the following frameworks
+and research. Users and developers should cite the original works when
+appropriate:
+
+- Kelly Criterion: Kelly, J.L. (1956) "A New Interpretation of Information Rate"
+- Fixed-Fractional Position Sizing: Vince, R. (1990) "Money Management Formulations for Futures Traders"
+- Prospect Theory: Kahneman, D., Tversky, A. (1979) "Prospect Theory: An Analysis of Decision under Risk"
+- Trading-Plan Discipline: Tharp, V.K. (1998, 2008) "Trade Your Way to Financial Freedom", "Super Trader"
+- Dow Theory: Dow, Charles (1900s) - Foundation of technical analysis
+- Behavioral Finance Bias Taxonomy: Various sources cited in SECOND-KNOWLEDGE-BRAIN.md
+
+The knowledge base (SECOND-KNOWLEDGE-BRAIN.md) contains references to
+numerous research papers and frameworks. All such references are attributed
+to their original authors and sources.
+
+This license applies to the software implementation, documentation, and
+organization of this skill. It does not apply to the underlying frameworks,
+research, or concepts referenced therein, which remain the property of their
+respective authors and publishers.

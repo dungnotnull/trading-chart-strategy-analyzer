@@ -1,0 +1,178 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-chart-strategy-analyzer/schemas/output/v1.0.json",
+  "title": "Trading Chart Strategy Analyzer - Output Artifact",
+  "description": "Structured artifact emitted by the trading-chart-strategy-analyzer harness. Every field below MUST be present in a valid production output. The harness may render this as Markdown for the user, but the canonical machine-readable form must validate against this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "skill",
+    "gate",
+    "summary",
+    "scorecard",
+    "composite",
+    "detailed_analysis",
+    "improvement_roadmap",
+    "assumptions",
+    "limitations",
+    "sources",
+    "devils_advocate"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Artifact schema version. Bumped on breaking change."
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp of artifact generation (UTC)."
+    },
+    "skill": {
+      "type": "string",
+      "const": "trading-chart-strategy-analyzer",
+      "description": "Emitter skill slug."
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "blocking_conditions", "referrals", "disclaimer_issued", "checked"],
+      "description": "Result of the sub-risk-screener HARD GATE. Runs before any scoring or roadmap.",
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": ["pass", "refer", "block"],
+          "description": "pass = continue; refer = continue with mandatory disclaimer/resources; block = STOP, no scores."
+        },
+        "checked": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of every blocking condition explicitly evaluated (audit trail).",
+          "minItems": 1
+        },
+        "blocking_conditions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Conditions that fired. Empty array when verdict=pass."
+        },
+        "referrals": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Responsible-trading / support resources surfaced to the user."
+        },
+        "disclaimer_issued": {
+          "type": "boolean",
+          "description": "True when the not-financial-advice disclaimer was emitted."
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "purpose", "composite_score", "confidence", "top_findings"],
+      "properties": {
+        "subject": { "type": "string", "minLength": 1, "description": "What is being analyzed (market + timeframe + setup description)." },
+        "purpose": { "type": "string", "minLength": 1, "description": "Why the analysis was requested." },
+        "composite_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+        "top_findings": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 5 }
+      }
+    },
+    "scorecard": {
+      "type": "array",
+      "description": "One entry per scoring dimension. Exactly 5 entries, in canonical order.",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dimension", "score", "weight", "justification", "citation", "framework"],
+        "properties": {
+          "dimension": { "type": "string", "enum": ["Setup structure", "Risk:Reward", "Position sizing", "Discipline/Process", "Bias exposure"] },
+          "score": { "type": "number", "minimum": 0, "maximum": 100 },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1, "description": "Weight in the composite. Sum of weights across the scorecard MUST equal 1.0." },
+          "framework": { "type": "string", "minLength": 1, "description": "Named framework applied (e.g. Kelly criterion, Van Tharp plan discipline)." },
+          "justification": { "type": "string", "minLength": 1, "description": "Plain-language reasoning grounded in the framework." },
+          "citation": { "type": "string", "minLength": 1, "description": "Source id from the sources array OR a citable framework reference." }
+        }
+      }
+    },
+    "composite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "weights_method", "evidence_tier", "degraded"],
+      "properties": {
+        "value": { "type": "number", "minimum": 0, "maximum": 100 },
+        "weights_method": { "type": "string", "minLength": 1, "description": "How weights were chosen and surfaced to the user." },
+        "evidence_tier": { "type": "string", "enum": ["systematic_review", "meta_analysis", "rct_empirical", "cohort", "expert_opinion", "blog"], "description": "Highest evidence tier used across citations." },
+        "degraded": { "type": "boolean", "description": "True when live search was unavailable and the harness fell back to SECOND-KNOWLEDGE-BRAIN.md." }
+      }
+    },
+    "detailed_analysis": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dimension", "narrative"],
+        "properties": {
+          "dimension": { "type": "string", "enum": ["Setup structure", "Risk:Reward", "Position sizing", "Discipline/Process", "Bias exposure"] },
+          "narrative": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "improvement_roadmap": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action", "effort", "impact", "priority_score", "rationale", "expected_effect", "owner"],
+        "properties": {
+          "action": { "type": "string", "minLength": 1 },
+          "effort": { "type": "string", "enum": ["low", "medium", "high"] },
+          "impact": { "type": "string", "enum": ["low", "medium", "high"] },
+          "priority_score": { "type": "number", "minimum": 0, "maximum": 1, "description": "impact * (1 - effort_penalty) per the roadmap prioritization formula." },
+          "rationale": { "type": "string", "minLength": 1, "description": "Ties the action to a named framework / dimension gap." },
+          "expected_effect": { "type": "string", "minLength": 1, "description": "Expected change in survival/expectancy terms." },
+          "owner": { "type": "string", "enum": ["trader", "system", "process"], "description": "Who/what must execute the action." }
+        }
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string" }, "minItems": 0 },
+    "limitations": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "year", "venue", "tier"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^S[0-9]+$" },
+          "title": { "type": "string", "minLength": 1 },
+          "authors": { "type": "string" },
+          "year": { "type": ["string", "integer"] },
+          "venue": { "type": "string", "minLength": 1 },
+          "url": { "type": "string" },
+          "doi": { "type": "string" },
+          "tier": { "type": "string", "enum": ["systematic_review", "meta_analysis", "rct_empirical", "cohort", "expert_opinion", "blog"] }
+        }
+      }
+    },
+    "devils_advocate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["challenges", "revisions", "completed"],
+      "properties": {
+        "completed": { "type": "boolean", "const": true },
+        "challenges": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "revisions": { "type": "array", "items": { "type": "string" }, "minItems": 0 }
+      }
+    }
+  }
+}
